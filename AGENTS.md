@@ -168,6 +168,13 @@ Notable areas:
 
 ## Development Guidance For Agents
 
+- You may read git data but do not perform any mutations without explicit approval.
+- NEVER run the following git commands
+  - `git push` (all variants including --force)
+  - `git reset --hard`
+  - `git clean -f` / `git clean -fd`
+  - `git branch -D`
+  - `git checkout .` / `git restore .`
 - Verify workspace-specific scripts in `package.json` before documenting or changing commands.
 - If a task involves paint similarity, inspect `apps/site/src/utils/colors.ts` and the `paints` router first.
 - If a task involves persisted data, inspect `apps/site/prisma/schema.prisma`, `apps/site/prisma/seed.ts`, and related Prisma scripts first.
