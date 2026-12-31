@@ -159,6 +159,7 @@ Notable areas:
 
 ## Project Conventions
 
+- Put Tailwind utility classes directly on the component elements that need them. Avoid `@apply` in stylesheets.
 - Favor a functional programming style. For example, write paint transformations as pure functions and keep database reads and writes in the calling code.
 - Prefer working in `/apps/site` unless the task is explicitly about data ingestion or scraping.
 - Preserve the current Atomic Design component organization in `/apps/site/src/components`.
