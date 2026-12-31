@@ -1,34 +1,40 @@
-import type { SharedProps } from "@typing/index";
-import clsx from "clsx";
-
-import { Card, PaintDescription } from "@components/atoms";
+import Link from "next/link";
+import type { SharedProps, MinimalPaint } from "@typing";
+import { paintPath } from "@utils/paintCollection";
+import { CollectionControl } from "../CollectionControl";
 
 export type PaintCardProps = SharedProps<{
-  selectionIndex?: number;
-  paint: { name: string; hexCode: string };
+  paint: MinimalPaint & { brand?: string };
+  allowRemoval?: boolean;
+  unavailable?: boolean;
 }>;
 
-export const PaintCard = ({
+export function PaintCard({
   paint,
-  selectionIndex,
-  className,
-}: PaintCardProps) => {
-  const style = {
-    backgroundColor: paint.hexCode,
-  };
-
+  allowRemoval,
+  unavailable,
+  children,
+}: PaintCardProps) {
+  const item = { brand: "Citadel", ...paint };
   return (
-    <Card
-      style={style}
-      className={clsx(
-        "h-40 min-h-full max-w-xs outline-dashed hover:outline-2 hover:outline-rose-50 focus:outline-2 focus:outline-rose-50 active:outline-rose-50",
-        className
-      )}
-      id={paint.name}
-      name={paint.name}
-      selectionIndex={selectionIndex}
-    >
-      <PaintDescription paint={paint}></PaintDescription>
-    </Card>
+    <article className="flex flex-col items-start gap-2 rounded-lg bg-white p-4 text-gray-900">
+      <div
+        aria-hidden="true"
+        className="h-12 w-full rounded border"
+        style={{ backgroundColor: item.hexCode }}
+      />
+      <Link
+        className="font-bold underline underline-offset-2"
+        href={paintPath(item)}
+      >
+        {item.name}
+      </Link>
+      <span>
+        {item.brand} · {item.hexCode}
+      </span>
+      {unavailable && <span>No longer listed in the catalogue</span>}
+      <CollectionControl paint={item} allowRemoval={allowRemoval} />
+      {children}
+    </article>
   );
-};
+}
