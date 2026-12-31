@@ -67,6 +67,25 @@ I would like to move this to my own VPS in time.
 - Ensure your changes are all committed and merged into master.
 - run the site deployment flow from `apps/site`
 
+## Conventional Commits
+
+Favour [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/), specifically based on the [Angular team's conventions](https://github.com/angular/angular/blob/22b96b9/CONTRIBUTING.md#-commit-message-guidelines).
+Use this format: `<type>(<scope>): <subject>` where scope is optional.
+
+### Type
+
+Must be one of the following:
+
+- build: Changes that affect the build system or external dependencies (example scopes: tsconfig, webpack, npm)
+- ci: Changes to our CI configuration files and scripts
+- docs: Documentation only changes
+- feat: A new feature
+- fix: A bug fix
+- perf: A code change that improves performance
+- refactor: A code change that neither fixes a bug nor adds a feature
+- style: Changes that do not affect the meaning of the code (white-space, formatting, missing semi-colons, etc)
+- test: Adding missing tests or correcting existing tests
+
 ## Notes
 
 Relies on the [colourjs.io library](https://colorjs.io/)
