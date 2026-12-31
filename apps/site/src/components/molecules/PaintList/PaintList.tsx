@@ -1,76 +1,63 @@
-import type { Paint, SharedProps } from "@typing/index";
-import { trpc } from "@utils/trpc";
-import { useLocalPaintSelection } from "hooks/useLocalPaintSelection";
+import { useState } from "react";
+import type { ReactNode } from "react";
+import { paintKey } from "@utils/paintCollection";
+import type { CollectionPaint } from "@utils/paintCollection";
 import { PaintCard } from "../PaintCard";
 
-export type PaintListProps = SharedProps<{
-  paints?: Paint[];
-}>;
-export const PaintList = ({ paints = [] }: PaintListProps) => {
-  const { paintSelectionQuery, addPaintMutation, removePaintMutation } =
-    useLocalPaintSelection();
-  const { data: selectionData, error: selectionError } = paintSelectionQuery;
+type Props = {
+  paints?: CollectionPaint[];
+  allowRemoval?: boolean;
+  unavailable?: (paint: CollectionPaint) => boolean;
+  actions?: (paint: CollectionPaint) => ReactNode;
+};
 
-  let closestPaint = <></>;
-  const selectionId =
-    selectionData && selectionData.length > 0 && "id" in selectionData[0]!
-      ? selectionData[0]!.id
-      : -1;
-
-  const { isLoading, data, error } = trpc.paints.closestPaint.useQuery({
-    id: Number(selectionId),
-  });
-
-  console.log("closest paint", data);
-
-  if (isLoading) {
-    console.log("closest paint loading...");
-  }
-  if (error) {
-    console.log("neareset paint error:", error);
-  }
-  if (data && "hexCode" in data && "name" in data) {
-    //@ts-expect-error it's fine
-    closestPaint = <PaintCard paint={data} />;
-  }
-
+export function PaintList({
+  paints = [],
+  allowRemoval,
+  unavailable,
+  actions,
+}: Props) {
+  const [search, setSearch] = useState("");
+  const matches = paints
+    .filter((p) => p.name.toLowerCase().includes(search.trim().toLowerCase()))
+    .sort((a, b) => a.name.localeCompare(b.name));
   return (
     <>
-      {selectionData && selectionData.length > 0 && (
-        <>
-          <p className="m-12 text-white">Selected Paints:</p>
-          <div className="paint-grid grid w-full content-center gap-4 p-8">
-            {selectionData.map((paint, i) => {
-              return (
-                <div
-                  key={paint.hexCode + "selection"}
-                  onClick={() => {
-                    removePaintMutation.mutate(paint);
-                  }}
-                >
-                  <PaintCard paint={paint} selectionIndex={i + 1} />
-                </div>
-              );
-            })}
-            {closestPaint}
-            {/* {selectionError && selectionError} */}
-          </div>
-        </>
-      )}
-      <div className="paint-grid grid w-full content-center gap-4 p-8">
-        {paints.map((paint, i) => {
-          return (
-            <div
-              key={paint.hexCode + "normal"}
-              onClick={() => {
-                addPaintMutation.mutate(paint);
-              }}
+      <label className="my-4 block">
+        Search by paint name
+        <input
+          type="search"
+          className="ml-2 rounded px-2 py-1 text-gray-900"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
+      </label>
+      {matches.length ? (
+        <div className="paint-grid grid w-full gap-4">
+          {matches.map((p) => (
+            <PaintCard
+              key={paintKey(p)}
+              paint={p}
+              allowRemoval={allowRemoval}
+              unavailable={unavailable?.(p)}
             >
-              <PaintCard paint={paint} selectionIndex={i + 1} />
-            </div>
-          );
-        })}
-      </div>
+              {actions?.(p)}
+            </PaintCard>
+          ))}
+        </div>
+      ) : (
+        <p>
+          No matching paints.{" "}
+          {search && (
+            <button
+              className="underline underline-offset-2"
+              onClick={() => setSearch("")}
+            >
+              Clear search
+            </button>
+          )}
+        </p>
+      )}
     </>
   );
-};
+}

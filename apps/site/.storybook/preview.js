@@ -1,5 +1,6 @@
-import "../src/styles/globals.css";
 import * as NextImage from "next/image";
+import { PaintCollectionProvider } from "../src/hooks/usePaintCollection";
+import "../src/styles/globals.css";
 
 export const parameters = {
   actions: { argTypesRegex: "^on[A-Z].*" },
@@ -17,3 +18,11 @@ Object.defineProperty(NextImage, "default", {
   configurable: true,
   value: (props) => <OriginalNextImage {...props} unoptimized />,
 });
+
+export const decorators = [
+  (Story) => (
+    <PaintCollectionProvider>
+      <Story />
+    </PaintCollectionProvider>
+  ),
+];

@@ -159,6 +159,7 @@ Notable areas:
 
 ## Project Conventions
 
+- Put Tailwind utility classes directly on the component elements that need them. Avoid `@apply` in stylesheets.
 - Favor a functional programming style. For example, write paint transformations as pure functions and keep database reads and writes in the calling code.
 - Prefer working in `/apps/site` unless the task is explicitly about data ingestion or scraping.
 - Preserve the current Atomic Design component organization in `/apps/site/src/components`.
@@ -168,6 +169,7 @@ Notable areas:
 
 ## Development Guidance For Agents
 
+- For now I am the only user and this is in active development. Incomplete experiences and incosistent data are acceptable. Do not write extensive migration scripts for every slight change in the underlying data as we are not yet released to real users.
 - You may read git data but do not perform any mutations without explicit approval.
 - NEVER run the following git commands
   - `git push` (all variants including --force)

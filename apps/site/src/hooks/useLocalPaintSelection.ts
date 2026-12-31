@@ -1,45 +1,19 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Paint } from "@typing";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 
-const PaintSelectionKey = ["paint", "selection"];
+const key = ["paint", "comparison"];
+const empty: string[] = [];
 
-const selection: Paint[] = [];
-
-export const useLocalPaintSelection = () => {
-  const queryClient = useQueryClient();
-
-  const paintSelectionQuery = useQuery({
-    queryKey: PaintSelectionKey,
-    queryFn: () => Promise.resolve(selection),
+export function useLocalPaintSelection() {
+  const client = useQueryClient();
+  const { data: selected = empty } = useQuery({
+    queryKey: key,
+    queryFn: () => empty,
+    initialData: empty,
+    staleTime: Infinity,
+    cacheTime: Infinity,
   });
-
-  const addPaintMutation = useMutation({
-    mutationFn: (paint: Paint) => {
-      selection.push(paint);
-      return Promise.resolve(selection);
-    },
-    onSuccess: (data) => {
-      queryClient.setQueryData(PaintSelectionKey, data);
-      // This feels like it should be unnecessary and handled but setQueryData above??
-      paintSelectionQuery.refetch();
-    },
-  });
-
-  const removePaintMutation = useMutation({
-    mutationFn: (paint: Paint) => {
-      const index = selection.findIndex((p) => p.hexCode === paint.hexCode);
-      selection.splice(index, 1);
-      return Promise.resolve(selection);
-    },
-    onSuccess: (data) => {
-      queryClient.setQueryData(PaintSelectionKey, data);
-      paintSelectionQuery.refetch();
-    },
-  });
-
-  return {
-    paintSelectionQuery,
-    addPaintMutation,
-    removePaintMutation,
-  } as const;
-};
+  function setSelected(update: (previous: string[]) => string[]) {
+    client.setQueryData<string[]>(key, (previous) => update(previous ?? empty));
+  }
+  return { selected, setSelected };
+}

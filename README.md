@@ -40,23 +40,51 @@ pnpm -F site dev --hostname 127.0.0.1 --port 3000
 When Next.js prints `Ready`, open [My Hobby Shelf](http://127.0.0.1:3000/).
 Press Ctrl+C in the dev-server terminal when you finish.
 
+## High level user actions
+
+- Store the list of paints they own
+- Access a list of paints, optionally filtered by what they own.
+- Selecting a colour displays information about it, it's location on the colour wheel.
+- Picking a colour from a colour wheel. Then showing the paint closest to that colour.
+- Picking a colour from an image. Then showing the paint closest to that colour.
+
 ## TODO
 
-- Add more colours to complete the Citadel range
-- Add other brands of paints
-- When suggesting a complimentary colour also suggest the paint in the list closest to that colour
-- Picking a colour from a colour picker and/or from an uploaded image.
-- Some filtering and sorting options
-- Light/dark mode support
-- Refactor this increasingly messy code
+- Add more colours to complete the Citadel range.
+- Add other brands of paints.
+- Some filtering and sorting options.
+- Light/dark mode support.
+- Refactor this increasingly messy code.
 
 ## Deployment
 
 This project is deployed on Vercel and the frontend [can be viewed here](https://paints.m11r.dev/)
+
+I would like to move this to my own VPS in time.
+
 ### Process
 
 - Ensure your changes are all committed and merged into master.
 - run the site deployment flow from `apps/site`
+
+## Conventional Commits
+
+Favour [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/), specifically based on the [Angular team's conventions](https://github.com/angular/angular/blob/22b96b9/CONTRIBUTING.md#-commit-message-guidelines).
+Use this format: `<type>(<scope>): <subject>` where scope is optional.
+
+### Type
+
+Must be one of the following:
+
+- build: Changes that affect the build system or external dependencies (example scopes: tsconfig, webpack, npm)
+- ci: Changes to our CI configuration files and scripts
+- docs: Documentation only changes
+- feat: A new feature
+- fix: A bug fix
+- perf: A code change that improves performance
+- refactor: A code change that neither fixes a bug nor adds a feature
+- style: Changes that do not affect the meaning of the code (white-space, formatting, missing semi-colons, etc)
+- test: Adding missing tests or correcting existing tests
 
 ## Notes
 

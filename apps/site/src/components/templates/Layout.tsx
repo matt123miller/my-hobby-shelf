@@ -1,4 +1,5 @@
 import type { SharedProps } from "@typing";
+import Link from "next/link";
 import Head from "next/head";
 
 export type LayoutProps = SharedProps<unknown>;
@@ -12,10 +13,18 @@ export const Layout = ({ children, className }: LayoutProps) => {
         <link rel="icon" href="/favicon.ico" />
       </Head>
       <main className="main-content-container flex flex-col bg-gradient-to-b from-[#2e026d] to-[#15162c]">
-        <div
-          className="mx-auto flex min-h-screen w-full flex-col flex-wrap items-center justify-center p-5 py-8 sm:py-16"
-          // className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-b from-[#2e026d] to-[#15162c]"
-        >
+        <div className="mx-auto flex min-h-screen w-full max-w-6xl flex-col items-start gap-3 px-5 py-8 text-white">
+          <nav aria-label="Main navigation" className="mb-5 flex gap-6">
+            <Link className="underline underline-offset-2" href="/">
+              Paint catalogue
+            </Link>
+            <Link
+              className="underline underline-offset-2"
+              href="/paint-collection"
+            >
+              Paint collection
+            </Link>
+          </nav>
           {children}
         </div>
       </main>
