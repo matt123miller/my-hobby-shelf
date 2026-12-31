@@ -50,8 +50,11 @@ Press Ctrl+C in the dev-server terminal when you finish.
 
 ## TODO
 
+- Get remote postgres DB set up with easy to change config
+  - This must support the seeding process as well.
 - Add more colours to complete the Citadel range.
 - Add other brands of paints.
+- Revisit catalogue history: consider append-only seed files per brand so earlier colours remain available when a paint is reformulated.
 - Some filtering and sorting options.
 - Light/dark mode support.
 - Refactor this increasingly messy code.
