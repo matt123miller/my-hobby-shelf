@@ -168,6 +168,7 @@ Notable areas:
 
 ## Development Guidance For Agents
 
+- For now I am the only user and this is in active development. Incomplete experiences and incosistent data are acceptable. Do not write extensive migration scripts for every slight change in the underlying data as we are not yet released to real users.
 - You may read git data but do not perform any mutations without explicit approval.
 - NEVER run the following git commands
   - `git push` (all variants including --force)

@@ -40,19 +40,28 @@ pnpm -F site dev --hostname 127.0.0.1 --port 3000
 When Next.js prints `Ready`, open [My Hobby Shelf](http://127.0.0.1:3000/).
 Press Ctrl+C in the dev-server terminal when you finish.
 
+## High level user actions
+
+- Store the list of paints they own
+- Access a list of paints, optionally filtered by what they own.
+- Selecting a colour displays information about it, it's location on the colour wheel.
+- Picking a colour from a colour wheel. Then showing the paint closest to that colour.
+- Picking a colour from an image. Then showing the paint closest to that colour.
+
 ## TODO
 
-- Add more colours to complete the Citadel range
-- Add other brands of paints
-- When suggesting a complimentary colour also suggest the paint in the list closest to that colour
-- Picking a colour from a colour picker and/or from an uploaded image.
-- Some filtering and sorting options
-- Light/dark mode support
-- Refactor this increasingly messy code
+- Add more colours to complete the Citadel range.
+- Add other brands of paints.
+- Some filtering and sorting options.
+- Light/dark mode support.
+- Refactor this increasingly messy code.
 
 ## Deployment
 
 This project is deployed on Vercel and the frontend [can be viewed here](https://paints.m11r.dev/)
+
+I would like to move this to my own VPS in time.
+
 ### Process
 
 - Ensure your changes are all committed and merged into master.
