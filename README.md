@@ -9,12 +9,36 @@ There's 2 main applications in this monorepo.
 
 I wanted a little tool for helping me when miniature painting. Something that could suggest complimentary colours.
 
-## Installation
+## First-clone setup
 
-This repo uses pnpm workspaces.
+Install Node.js 24 or newer, pnpm 10, and Docker Desktop with the Desktop CLI and
+Compose v2. From the repository root, run this once after cloning.
 
-- Run `pnpm install` at the repo root
-- Use `pnpm --filter site ...` or `pnpm --filter scraper ...` to target one app
+```sh
+./scripts/setup-local.sh
+```
+
+The script creates `apps/site/.env` if needed, installs the workspace dependencies,
+starts PostgreSQL, applies the Prisma schema, and loads the bundled Citadel paints
+if the paint table is empty.
+
+## Daily development
+
+From the repository root, run:
+
+```sh
+./scripts/start-local.sh
+```
+
+The script starts Docker Desktop if needed, waits for PostgreSQL to become healthy,
+and prints the command to run in your terminal:
+
+```sh
+pnpm -F site dev --hostname 127.0.0.1 --port 3000
+```
+
+When Next.js prints `Ready`, open [My Hobby Shelf](http://127.0.0.1:3000/).
+Press Ctrl+C in the dev-server terminal when you finish.
 
 ## TODO
 

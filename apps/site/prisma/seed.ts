@@ -19,11 +19,18 @@ async function main() {
       };
     });
 
-  console.log("preparing to write data", data);
+  await prisma.$transaction(
+    async (tx) => {
+      if (process.env.SEED_IF_EMPTY === "1" && (await tx.paint.count()) > 0) {
+        console.log("Paints already exist. Skipping the seed.");
+        return;
+      }
 
-  await prisma.paint.createMany({
-    data,
-  });
+      const { count } = await tx.paint.createMany({ data });
+      console.log(`Seeded ${count} paints.`);
+    },
+    { isolationLevel: "Serializable" }
+  );
 }
 
 main()
