@@ -6,6 +6,10 @@ This file provides guidance to Codex and other coding agents working in this rep
 
 **My Hobby Shelf** is a miniature painting companion app for finding and working with paint colors. It focuses on Games Workshop Citadel paints and uses LCH color space to calculate perceptually meaningful color distances.
 
+The immediate goal is a local app the owner can use during a painting session. Favor small changes that make a painting task usable, then refine it through use. Stick with the existing tools unless a concrete need justifies changing them.
+
+Keep using the Next.js 13 Pages Router for current work. A future move away from Next.js is planned, so keep framework-specific code close to routes and keep paint calculations and other domain logic in plain TypeScript. The eventual deployment target is the owner's VPS using Docker. Local development is the priority for now.
+
 ## Monorepo Structure
 
 This repository is a pnpm workspace monorepo with two active applications and shared packages:
@@ -22,6 +26,13 @@ This repository is a pnpm workspace monorepo with two active applications and sh
 - Run commands from the repository root unless there is a reason to scope to a workspace directly
 
 ## Common Commands
+
+### Local setup and daily startup
+
+Run these scripts from the repository root with Node.js 24+, pnpm 10, and Docker Desktop with the Desktop CLI and Compose v2 installed.
+
+- **After cloning**, run `./scripts/setup-local.sh`. It creates `apps/site/.env` if missing, installs dependencies from the lockfile, starts PostgreSQL, applies the Prisma schema, and seeds the bundled paints if the paint table is empty.
+- **For daily work**, run `./scripts/start-local.sh`. It starts Docker Desktop if needed, brings up the Compose services, and waits for PostgreSQL to be healthy. Then run the command it prints, `pnpm -F site dev --hostname 127.0.0.1 --port 3000`, and open [the local app](http://127.0.0.1:3000/).
 
 ### Root workspace
 
@@ -76,7 +87,6 @@ pnpm -F site build-storybook
 The app requires PostgreSQL and uses Prisma.
 
 ```bash
-docker compose start
 pnpm -F site prisma db push
 pnpm -F site db-seed
 pnpm -F site db-clear
@@ -149,6 +159,7 @@ Notable areas:
 
 ## Project Conventions
 
+- Favor a functional programming style. For example, write paint transformations as pure functions and keep database reads and writes in the calling code.
 - Prefer working in `/apps/site` unless the task is explicitly about data ingestion or scraping.
 - Preserve the current Atomic Design component organization in `/apps/site/src/components`.
 - Prefer existing tRPC and Prisma patterns over introducing new API conventions.
@@ -178,7 +189,6 @@ Current incomplete or planned areas called out by the repository guidance:
 
 For most work:
 
-1. Start PostgreSQL if the app needs live data.
-2. Run `pnpm -F site dev` for the main application.
-3. Use `pnpm -F site lint` and relevant builds to validate changes.
-4. Reseed the database if paint data or schema assumptions change.
+1. Follow the local setup and daily startup instructions above.
+2. Use `pnpm -F site lint` and relevant builds to validate changes.
+3. When changing seed data, account for existing paint rows. Running `db-seed` directly appends rows and can create duplicates.
