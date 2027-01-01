@@ -53,6 +53,9 @@ importers:
       '@heroicons/react':
         specifier: ^2.2.0
         version: 2.2.0(react@18.3.1)
+      '@prisma/nextjs-monorepo-workaround-plugin':
+        specifier: 4.16.2
+        version: 4.16.2
       '@repo/db':
         specifier: workspace:*
         version: link:../../packages/db
@@ -1385,6 +1388,9 @@ packages:
 
   '@prisma/engines@4.16.2':
     resolution: {integrity: sha512-vx1nxVvN4QeT/cepQce68deh/Turxy5Mr+4L4zClFuK1GlxN3+ivxfuv+ej/gvidWn1cE1uAhW7ALLNlYbRUAw==}
+
+  '@prisma/nextjs-monorepo-workaround-plugin@4.16.2':
+    resolution: {integrity: sha512-A0ZplyjvkNz38GT8ddZlewwV9XFHXo3iwbFwtQXgA3HrQ2TWl042DzxsOybjkJUCLM5xZWa7sCC5QxqZIsX2og==}
 
   '@rtsao/scc@1.1.0':
     resolution: {integrity: sha512-zt6OdqaDoOnJ1ZYsCYGt9YmWzDXl4vQdKTyJev62gFhRGKdx7mcT54V9KIjg+d2wi9EXsPvAPKe7i7WjfVWB8g==}
@@ -8136,6 +8142,8 @@ snapshots:
   '@prisma/engines-version@4.16.1-1.4bc8b6e1b66cb932731fb1bdbbc550d1e010de81': {}
 
   '@prisma/engines@4.16.2': {}
+
+  '@prisma/nextjs-monorepo-workaround-plugin@4.16.2': {}
 
   '@rtsao/scc@1.1.0': {}
 
