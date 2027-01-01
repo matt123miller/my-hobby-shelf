@@ -22,6 +22,7 @@ This repository is a pnpm workspace monorepo with two active applications and sh
 
 - Package manager: `pnpm`
 - Workspace management: `pnpm workspaces`
+- Prefer the pnpm catalog for dependencies shared across workspaces so their versions can be maintained in one place.
 - Required Node.js version: `24.x`
 - Run commands from the repository root unless there is a reason to scope to a workspace directly
 
