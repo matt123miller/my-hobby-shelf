@@ -22,14 +22,14 @@ This repository is a pnpm workspace monorepo with two active applications and sh
 
 - Package manager: `pnpm`
 - Workspace management: `pnpm workspaces`
-- Required Node.js version: `>=24.0.0`
+- Required Node.js version: `24.x`
 - Run commands from the repository root unless there is a reason to scope to a workspace directly
 
 ## Common Commands
 
 ### Local setup and daily startup
 
-Run these scripts from the repository root with Node.js 24+, pnpm 10, and Docker Desktop with the Desktop CLI and Compose v2 installed.
+Run these scripts from the repository root with Node.js 24.x, pnpm 10, and Docker Desktop with the Desktop CLI and Compose v2 installed.
 
 - **After cloning**, run `./scripts/setup-local.sh`. It creates `apps/site/.env` if missing, installs dependencies from the lockfile, starts PostgreSQL, applies the Prisma schema, and seeds the bundled paints if the paint table is empty.
 - **For daily work**, run `./scripts/start-local.sh`. It starts Docker Desktop if needed, brings up the Compose services, and waits for PostgreSQL to be healthy. Then run the command it prints, `pnpm -F site dev --hostname 127.0.0.1 --port 3000`, and open [the local app](http://127.0.0.1:3000/).
