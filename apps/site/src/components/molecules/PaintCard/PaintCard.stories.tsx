@@ -1,6 +1,6 @@
 import type { ComponentStory } from "@storybook/react";
 
-import { Paint } from "@prisma/client";
+import type { Paint } from "@repo/db";
 import { allPaints } from "../../../../prisma/data";
 import { PaintCard } from "./PaintCard";
 // import { DarkModeToggle } from "../DarkModeToggle";

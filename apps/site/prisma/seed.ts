@@ -1,6 +1,6 @@
 import Color from "colorjs.io";
 
-import { prisma } from "../src/server/db/client";
+import { disconnect, seedPaints } from "@repo/db";
 import { allPaints } from "./data";
 
 Color.defaults.precision = 5;
@@ -19,27 +19,21 @@ async function main() {
       };
     });
 
-  await prisma.$transaction(
-    async (tx) => {
-      if (process.env.SEED_IF_EMPTY === "1" && (await tx.paint.count()) > 0) {
-        console.log("Paints already exist. Skipping the seed.");
-        return;
-      }
-
-      const { count } = await tx.paint.createMany({ data });
-      console.log(`Seeded ${count} paints.`);
-    },
-    { isolationLevel: "Serializable" }
+  const count = await seedPaints(data, process.env.SEED_IF_EMPTY === "1");
+  console.log(
+    count === null
+      ? "Paints already exist. Skipping the seed."
+      : `Seeded ${count} paints.`
   );
 }
 
 main()
   .then(async () => {
-    await prisma.$disconnect();
+    await disconnect();
   })
   .catch(async (e) => {
     console.error("uhoh");
     console.error(e);
-    await prisma.$disconnect();
+    await disconnect();
     process.exit(1);
   });

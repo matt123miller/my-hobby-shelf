@@ -1,4 +1,4 @@
-import type { Paint as PaintRecord } from "@prisma/client";
+import type { Paint as PaintRecord } from "@repo/db";
 import type { ClassValue } from "clsx";
 import type Color from "colorjs.io";
 import type React from "react";

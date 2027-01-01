@@ -1,0 +1,20 @@
+{
+  "name": "@repo/db",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.ts",
+    "./env.mjs": "./env.mjs"
+  },
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "scripts": {
+    "postinstall": "prisma generate"
+  },
+  "dependencies": {
+    "@prisma/client": "^4.16.2",
+    "prisma": "^4.16.2",
+    "zod": "^3.25.76"
+  }
+}

@@ -44,9 +44,9 @@ importers:
       '@heroicons/react':
         specifier: ^2.2.0
         version: 2.2.0(react@18.3.1)
-      '@prisma/client':
-        specifier: ^4.16.2
-        version: 4.16.2(prisma@4.16.2)
+      '@repo/db':
+        specifier: workspace:*
+        version: link:../../packages/db
       '@tanstack/react-form':
         specifier: ^0.19.5
         version: 0.19.5(@types/react@18.0.14)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -198,6 +198,18 @@ importers:
       webpack:
         specifier: ^5.102.1
         version: 5.102.1
+
+  packages/db:
+    dependencies:
+      '@prisma/client':
+        specifier: ^4.16.2
+        version: 4.16.2(prisma@4.16.2)
+      prisma:
+        specifier: ^4.16.2
+        version: 4.16.2
+      zod:
+        specifier: ^3.25.76
+        version: 3.25.76
 
   packages/eslint-config:
     dependencies:
