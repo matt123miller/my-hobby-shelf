@@ -11,7 +11,7 @@ I wanted a little tool for helping me when miniature painting. Something that co
 
 ## First-clone setup
 
-Install Node.js 24 or newer, pnpm 10, and Docker Desktop with the Desktop CLI and
+Install Node.js 24.x, pnpm 10, and Docker Desktop with the Desktop CLI and
 Compose v2. From the repository root, run this once after cloning.
 
 ```sh

@@ -22,5 +22,8 @@
   },
   "engines": {
     "node": "24.x"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:"
   }
 }
