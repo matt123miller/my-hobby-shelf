@@ -4,6 +4,12 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+catalogs:
+  default:
+    typescript:
+      specifier: 4.9.5
+      version: 4.9.5
+
 importers:
 
   .: {}
@@ -30,7 +36,7 @@ importers:
         specifier: ^3.14.0
         version: 3.14.0
       typescript:
-        specifier: ^4.9.5
+        specifier: 'catalog:'
         version: 4.9.5
 
   apps/site:
@@ -193,7 +199,7 @@ importers:
         specifier: ^3.14.0
         version: 3.14.0
       typescript:
-        specifier: ^4.9.5
+        specifier: 'catalog:'
         version: 4.9.5
       webpack:
         specifier: ^5.102.1
@@ -207,6 +213,9 @@ importers:
       prisma:
         specifier: ^4.16.2
         version: 4.16.2
+      typescript:
+        specifier: 'catalog:'
+        version: 4.9.5
       zod:
         specifier: ^3.25.76
         version: 3.25.76
@@ -229,7 +238,7 @@ importers:
         specifier: ^6.15.0
         version: 6.15.0(eslint@8.57.1)
       typescript:
-        specifier: ^4.9.5
+        specifier: 'catalog:'
         version: 4.9.5
 
   packages/prettier-config:
@@ -241,7 +250,11 @@ importers:
         specifier: ^0.1.13
         version: 0.1.13(prettier@2.8.8)
 
-  packages/typescript-config: {}
+  packages/typescript-config:
+    dependencies:
+      typescript:
+        specifier: 'catalog:'
+        version: 4.9.5
 
 packages:
 

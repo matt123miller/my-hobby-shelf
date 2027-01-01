@@ -79,7 +79,7 @@ Use this format: `<type>(<scope>): <subject>` where scope is optional.
 
 Must be one of the following:
 
-- build: Changes that affect the build system or external dependencies (example scopes: tsconfig, webpack, npm)
+- build: Changes that affect the build system or external dependencies (example scopes: tsconfig, webpack, pnpm)
 - ci: Changes to our CI configuration files and scripts
 - docs: Documentation only changes
 - feat: A new feature

@@ -7,5 +7,8 @@
     "./nextjs.json": "./nextjs.json",
     "./node.json": "./node.json",
     "./library.json": "./library.json"
+  },
+  "peerDependencies": {
+    "typescript": "catalog:"
   }
 }
