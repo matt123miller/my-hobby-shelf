@@ -11,7 +11,7 @@ I wanted a little tool for helping me when miniature painting. Something that co
 
 ## First-clone setup
 
-Install Node.js 24 or newer, pnpm 10, and Docker Desktop with the Desktop CLI and
+Install Node.js 24.x, pnpm 10, and Docker Desktop with the Desktop CLI and
 Compose v2. From the repository root, run this once after cloning.
 
 ```sh
@@ -79,7 +79,7 @@ Use this format: `<type>(<scope>): <subject>` where scope is optional.
 
 Must be one of the following:
 
-- build: Changes that affect the build system or external dependencies (example scopes: tsconfig, webpack, npm)
+- build: Changes that affect the build system or external dependencies (example scopes: tsconfig, webpack, pnpm)
 - ci: Changes to our CI configuration files and scripts
 - docs: Documentation only changes
 - feat: A new feature
