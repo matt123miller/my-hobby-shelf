@@ -7,6 +7,7 @@
 
 /** @type {import("next").NextConfig} */
 const config = {
+  transpilePackages: ["@repo/db"],
   reactStrictMode: true,
   swcMinify: true,
   i18n: {
