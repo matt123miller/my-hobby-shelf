@@ -1,7 +1,6 @@
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 
-import type { Prisma } from "@prisma/client";
 import { findClosestPaint } from "@utils/colors";
 import { publicProcedure, router } from "../trpc";
 
@@ -10,7 +9,7 @@ export const SORT_DIR = ["asc", "desc"] as const;
 
 export const paintRouter = router({
   list: publicProcedure.query(async ({ ctx }) => {
-    const results = await ctx.prisma.paint.findMany({});
+    const results = await ctx.listPaints();
 
     return {
       results,
@@ -25,20 +24,7 @@ export const paintRouter = router({
       })
     )
     .query(async ({ ctx, input }) => {
-      const { name, sortField, sortDir } = input;
-
-      const query: Prisma.PaintFindManyArgs = {};
-
-      if (name) {
-        query.where = {
-          name: {
-            contains: name,
-            mode: "insensitive",
-          },
-        };
-      }
-
-      const results = await ctx.prisma.paint.findMany(query);
+      const results = await ctx.listPaints(input.name);
 
       return {
         results,
@@ -63,9 +49,7 @@ export const paintRouter = router({
         return { result: null };
       }
 
-      const query: Prisma.PaintFindUniqueArgs = { where: { id: String(id) } };
-
-      const targetPaint = await ctx.prisma.paint.findUnique(query);
+      const targetPaint = await ctx.findPaintById(String(id));
 
       if (!targetPaint) {
         throw new TRPCError({
@@ -74,7 +58,7 @@ export const paintRouter = router({
         });
       }
 
-      const allPaints = await ctx.prisma.paint.findMany({});
+      const allPaints = await ctx.listPaints();
 
       const closestPaint = findClosestPaint(allPaints, targetPaint);
 

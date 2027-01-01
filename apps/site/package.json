@@ -17,7 +17,8 @@
     "db-seed": "NODE_ENV=development prisma db seed"
   },
   "prisma": {
-    "seed": "tsx prisma/seed.ts"
+    "seed": "tsx prisma/seed.ts",
+    "schema": "../../packages/db/prisma/schema.prisma"
   },
   "dependencies": {
     "@fisch0920/use-dark-mode": "^2.4.0",

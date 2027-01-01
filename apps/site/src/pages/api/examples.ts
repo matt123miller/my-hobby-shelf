@@ -1,9 +1,9 @@
 import { type NextApiRequest, type NextApiResponse } from "next";
 
-import { prisma } from "../../server/db/client";
+import { listExamples } from "@repo/db";
 
 const examples = async (req: NextApiRequest, res: NextApiResponse) => {
-  const examples = await prisma.example.findMany();
+  const examples = await listExamples();
   res.status(200).json(examples);
 };
 

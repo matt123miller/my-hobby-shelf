@@ -3,7 +3,7 @@ import type { ComponentStory, ComponentMeta } from "@storybook/react";
 
 import { PaintDescription } from "./PaintDescription";
 import { allPaints } from "../../../../prisma/data";
-import { Paint } from "@prisma/client";
+import type { Paint } from "@repo/db";
 
 export default {
   /* 👇 The title prop is optional.

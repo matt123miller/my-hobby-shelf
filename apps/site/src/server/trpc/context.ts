@@ -1,7 +1,7 @@
 import { type inferAsyncReturnType } from "@trpc/server";
 import { type CreateNextContextOptions } from "@trpc/server/adapters/next";
 
-import { prisma } from "../db/client";
+import { listPaints, findPaintById, listExamples } from "@repo/db";
 
 /**
  * Replace this with an object if you want to pass things to createContextInner
@@ -15,7 +15,9 @@ type CreateContextOptions = Record<string, never>;
  **/
 export const createContextInner = async (opts: CreateContextOptions) => {
   return {
-    prisma,
+    listPaints,
+    findPaintById,
+    listExamples,
   };
 };
 

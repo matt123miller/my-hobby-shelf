@@ -1,4 +1,4 @@
-import { prisma } from "../src/server/db/client";
+import { disconnect } from "@repo/db";
 
 async function main() {
   // await prisma.
@@ -6,11 +6,11 @@ async function main() {
 
 main()
   .then(async () => {
-    await prisma.$disconnect();
+    await disconnect();
   })
   .catch(async (e) => {
     console.error("uhoh");
     console.error(e);
-    await prisma.$disconnect();
+    await disconnect();
     process.exit(1);
   });
